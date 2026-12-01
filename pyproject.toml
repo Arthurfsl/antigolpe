@@ -35,7 +35,7 @@ include = ["motor*", "app*"]
 
 [tool.setuptools.package-data]
 motor = ["regras/*.yaml"]
-app = ["templates/*.html", "static/*"]
+app = ["templates/*.html", "static/*", "static/fontes/*"]
 
 [tool.ruff]
 line-length = 100

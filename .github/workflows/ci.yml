@@ -34,3 +34,15 @@ jobs:
       - run: playwright install --with-deps chromium
       - name: Verificação automática de acessibilidade (axe)
         run: pytest -m acessibilidade -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t anti-golpe .
+      - name: Sobe o container e faz uma análise
+        run: |
+          docker run -d -p 8000:8000 --name ag anti-golpe
+          for i in $(seq 1 30); do curl -sf localhost:8000/ >/dev/null && break; sleep 1; done
+          curl -s localhost:8000/api/analisar -H 'content-type: application/json' \
+            -d '{"conteudo":"oi"}' | grep -q "Nenhum sinal encontrado"
