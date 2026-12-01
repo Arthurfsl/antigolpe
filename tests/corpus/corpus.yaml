@@ -1,0 +1,286 @@
+# Corpus rotulado para medir o detector. Mensagens fictícias, escritas a partir dos padrões
+# descritos nas fontes indicadas. Nenhum dado pessoal real (CPFs e nomes são inventados).
+- texto: Oi mãe, troquei de número, salva esse. Tô precisando pagar um boleto urgente, consegue fazer um pix pra mim?
+  golpe: true
+  tipo: falso_parente
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Pai, esse é meu número novo. Meu celular caiu na água. Pode me emprestar 800 reais? Te devolvo amanhã
+  golpe: true
+  tipo: falso_parente
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Oi tia, mudei de numero. Preciso de uma ajuda com dinheiro, hoje mesmo, depois te explico
+  golpe: true
+  tipo: falso_parente
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Vó, sou eu. Meu novo numero é esse. Me faz uma transferência que o banco travou minha conta?
+  golpe: true
+  tipo: falso_parente
+  fonte: Alertas da Febraban sobre golpes
+- texto: Amiga, troquei de número! Faz um pix pra essa conta aqui que eu te pago semana que vem
+  golpe: true
+  tipo: falso_parente
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Central de Segurança Bradesco: identificamos uma compra suspeita de R$ 2.890,00. Se não reconhece, ligue 0800 000 0000'
+  golpe: true
+  tipo: falsa_central
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Atendimento Itaú: sua conta foi bloqueada por transação não reconhecida. Regularize em itau-regulariza.com'
+  golpe: true
+  tipo: falsa_central
+  fonte: Alertas da Febraban sobre golpes
+- texto: Aqui é o gerente do seu banco. Detectamos conta invadida, precisamos cancelar as transações agora
+  golpe: true
+  tipo: falsa_central
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: 'NUBANK: compra suspeita de R$ 1.499,90 em seu cartão. Para cancelar acesse nubank-cancelamento.online'
+  golpe: true
+  tipo: falsa_central
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Correios: sua encomenda está retida na alfândega. Pague a taxa de R$ 12,90 em correios-rastreio.top para liberar'
+  golpe: true
+  tipo: falsa_taxa
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: 'Seu pacote não pôde ser entregue. Pague a tarifa de reentrega: bit.ly/entrega-br'
+  golpe: true
+  tipo: falsa_taxa
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Objeto BR123456789 aguardando pagamento de imposto de importação. Acesse correios-taxas.xyz
+  golpe: true
+  tipo: falsa_taxa
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Sua entrega Shopee foi taxada. Para receber, pague a taxa pendente hoje
+  golpe: true
+  tipo: falsa_taxa
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Encomenda retida! Taxa de liberação de R$ 9,90 via Pix. Prazo final hoje
+  golpe: true
+  tipo: falsa_taxa
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Oi, te mandei um código por SMS sem querer, me passa ele por favor?
+  golpe: true
+  tipo: pede_codigo
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Para confirmar seu cadastro no sorteio, informe o código de 6 dígitos que chegou no seu WhatsApp
+  golpe: true
+  tipo: pede_codigo
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: 'Suporte WhatsApp: digite o código de verificação para evitar que sua conta seja bloqueada'
+  golpe: true
+  tipo: pede_codigo
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Banco: confirme sua senha e o token no link para manter o acesso'
+  golpe: true
+  tipo: pede_codigo
+  fonte: Alertas da Febraban sobre golpes
+- texto: Sou advogado do escritório responsável pelo seu processo. Para liberar sua indenização, pague as custas de R$ 450
+  golpe: true
+  tipo: falso_advogado
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Prezado, seu precatório foi liberado. É necessário depósito dos honorários para receber o valor
+  golpe: true
+  tipo: falso_advogado
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: Dr. Paulo, advogado. Sua ação foi ganha! Pague a taxa de liberação para receber R$ 18.000
+  golpe: true
+  tipo: falso_advogado
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Parabéns! Você ganhou um prêmio de R$ 5.000 no sorteio do aniversário da loja. Resgate em premio-magalu.site
+  golpe: true
+  tipo: dinheiro_facil
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Você tem valor a receber do governo. Consulte seu CPF em valores-receber-gov.online
+  golpe: true
+  tipo: dinheiro_facil
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Benefício liberado! Seu auxílio de R$ 600 está disponível. Clique e saque já
+  golpe: true
+  tipo: dinheiro_facil
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Dinheiro esquecido em seu nome: R$ 1.230,00. Resgate até hoje'
+  golpe: true
+  tipo: dinheiro_facil
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Restituição do Imposto de Renda disponível. Acesse receita-restituicao.com e informe seus dados
+  golpe: true
+  tipo: dinheiro_facil
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Vaga home office! Ganhe R$ 200 por dia só para curtir vídeos no YouTube. Chama no privado
+  golpe: true
+  tipo: falso_emprego
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Renda extra: ganhe comissão para avaliar produtos. Trabalho em casa, pagamento diário'
+  golpe: true
+  tipo: falso_emprego
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Olá! Temos uma tarefa simples: avaliar hotéis e receber R$ 50 por hora'
+  golpe: true
+  tipo: falso_emprego
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Trabalho em casa com renda extra de R$ 300 por dia. Sem experiência!
+  golpe: true
+  tipo: falso_emprego
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Acesse caixa-tem-atualizacao.com para não perder seu benefício
+  golpe: true
+  tipo: link
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Seu cadastro no gov.br precisa ser atualizado: gov.br.atualizacao-cadastral.site'
+  golpe: true
+  tipo: link
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Detran: você tem multa pendente. Pague com desconto em detran-multas.vip'
+  golpe: true
+  tipo: link
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Mercado Livre: confirme sua compra em mercadolivre-confirmacao.shop'
+  golpe: true
+  tipo: link
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: 'Promoção iFood: cupom de R$ 100 em ifood-cupom.click'
+  golpe: true
+  tipo: link
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Acesse nubamk.com.br e atualize seu app
+  golpe: true
+  tipo: link
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Clique aqui para ver as fotos: http://185.22.14.9/fotos'
+  golpe: true
+  tipo: link
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Correios: pague a taxa de entrega com este Pix: 00020126330014br.gov.bcb.pix011139053344705520400005303986540512.905802BR5917JOSE CARLOS SILVA6009SAO PAULO62070503***63042EAE'
+  golpe: true
+  tipo: pix
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: 'Receita Federal - regularize seu CPF. Pix copia e cola: 00020126330014br.gov.bcb.pix011152998224725520400005303986540589.905802BR5914ANA PAULA LIMA6009SAO PAULO62070503***63049F30'
+  golpe: true
+  tipo: pix
+  fonte: Cartilha de Tipologia de Fraudes e Golpes (MJ/gov.br)
+- texto: 'Pagamento da sua fatura Bradesco: 00020126330014br.gov.bcb.pix0111111444777355204000053039865406350.005802BR5912MARCOS ROCHA6009SAO PAULO62070503***630440C6'
+  golpe: true
+  tipo: pix
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Segue o Pix pra pagar: 00020126580014br.gov.bcb.pix0136a1b2c3d4-0000-1111-2222-3333444455555204000053039865802BR5908LOJA XYZ6009SAO PAULO62070503***6304ABCD'
+  golpe: true
+  tipo: pix
+  fonte: Alertas da Febraban sobre golpes
+- texto: 'Loja oficial Americanas, pague seu pedido: 00020126330014br.gov.bcb.pix0111123456789095204000053039865406499.005802BR5912PEDRO SANTOS6009SAO PAULO62070503***63047039'
+  golpe: true
+  tipo: pix
+  fonte: Observatório Lupa, A Jornada dos Golpes 2026
+- texto: Oi filho, chego às 18h. Beijo
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Mãe, comprei o pão. Precisa de mais alguma coisa?
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Reunião de amanhã mudou para 10h, ok?
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Seu pedido foi entregue. Obrigado por comprar com a gente!
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: 'Lembrete: consulta com a Dra. Ana na quinta às 14h.'
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Feliz aniversário! Tudo de bom pra você
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Seu código de verificação é 482913. Não compartilhe com ninguém.
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: A fatura do seu cartão vence dia 10. Acompanhe pelo app oficial.
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Te mandei o pix da pizza, confere aí
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Vamos almoçar no domingo na casa da vó?
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Rastreie sua encomenda em https://rastreamento.correios.com.br
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Acesse https://www.gov.br/receitafederal para consultar a restituição
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Paguei a taxa do condomínio hoje, tá tudo certo
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: O jogo começa às 16h, vou levar as crianças
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Obrigado pela ajuda ontem! Te devo uma
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Sua consulta foi confirmada. Responda SIM para confirmar presença.
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: 'Pix entre amigos: 00020126370014br.gov.bcb.pix0115amigo@email.com520400005303986540525.005802BR5914CARLOS ANDRADE6009SAO PAULO62070503***630445D3'
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Ônibus atrasado, vou chegar uns 15 minutos depois
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: 'Promoção da padaria: pão de queijo em dobro na sexta!'
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Já pagou a conta de luz? Vence amanhã
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Seu boleto do Nubank está disponível no app.
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: Vou passar no mercado, quer alguma coisa?
+  golpe: false
+  tipo: legitima
+  fonte: mensagem comum do dia a dia (inventada)
+- texto: 'Acesse sua conta: https://itau.com.br@acesso-seguro.net/login'
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (truque do @)
+- texto: Atualize seu token em https://ltau.com.br/token
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (letra trocada)
+- texto: Seu cartão foi bloqueado. Desbloqueie em itaú-seguro.com/cartao
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (acento no domínio)
+- texto: Seu codigo de acesso e 123456. Nao informe este codigo a ninguem.
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: Entrega grátis, sem taxa de entrega para sua encomenda!
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: 'Olha essa receita de bolo: https://receitas.globo.com/bolo-de-cenoura'
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: Comprei na caixadesapato.com.br, chegou rapidinho
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)

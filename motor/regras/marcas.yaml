@@ -1,0 +1,68 @@
+# Marcas brasileiras mais imitadas em golpes e seus domínios oficiais.
+# "palavras": termos procurados no endereço do link (específicos, para evitar falso alarme).
+# "dominios": um endereço é oficial se for igual a um destes ou terminar com ".<domínio>".
+- nome: Itaú
+  palavras: [itau]
+  dominios: [itau.com.br, itaucard.com.br, itau.com]
+- nome: Bradesco
+  palavras: [bradesco]
+  dominios: [bradesco.com.br, bradesco, bradescocartoes.com.br]
+- nome: Banco do Brasil
+  palavras: [bancodobrasil]
+  dominios: [bb.com.br]
+- nome: Caixa
+  palavras: [caixa]
+  palavra_inteira: true
+  dominios: [caixa.gov.br]
+- nome: Santander
+  palavras: [santander]
+  dominios: [santander.com.br]
+- nome: Nubank
+  palavras: [nubank]
+  dominios: [nubank.com.br]
+- nome: Inter
+  palavras: [bancointer]
+  dominios: [bancointer.com.br, inter.co]
+- nome: C6 Bank
+  palavras: [c6bank]
+  dominios: [c6bank.com.br]
+- nome: PicPay
+  palavras: [picpay]
+  dominios: [picpay.com]
+- nome: Mercado Pago
+  palavras: [mercadopago]
+  dominios: [mercadopago.com.br, mercadopago.com]
+- nome: Mercado Livre
+  palavras: [mercadolivre]
+  dominios: [mercadolivre.com.br, mercadolibre.com]
+- nome: gov.br
+  palavras: [gov.br]
+  dominios: [gov.br]
+- nome: Receita Federal
+  palavras: [receita]
+  palavra_inteira: true
+  dominios: [gov.br]
+- nome: Detran
+  palavras: [detran]
+  dominios: [gov.br]
+- nome: Correios
+  palavras: [correios]
+  dominios: [correios.com.br]
+- nome: Magazine Luiza
+  palavras: [magazineluiza, magalu]
+  dominios: [magazineluiza.com.br, magalu.com]
+- nome: Americanas
+  palavras: [americanas]
+  dominios: [americanas.com.br]
+- nome: Shopee
+  palavras: [shopee]
+  dominios: [shopee.com.br]
+- nome: iFood
+  palavras: [ifood]
+  dominios: [ifood.com.br]
+- nome: WhatsApp
+  palavras: [whatsapp]
+  dominios: [whatsapp.com, whatsapp.net, wa.me]
+- nome: Serasa
+  palavras: [serasa]
+  dominios: [serasa.com.br, serasaexperian.com.br]

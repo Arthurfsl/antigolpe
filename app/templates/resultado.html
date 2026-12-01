@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set icones = {"Alto risco": "🛑", "Atenção": "⚠️", "Nenhum sinal encontrado": "🔎"} %}
+{% set frases = {
+  "Alto risco": "Não pague e não clique.",
+  "Atenção": "Tenha cuidado antes de fazer qualquer coisa.",
+  "Nenhum sinal encontrado": "Não vimos sinais de golpe nesta mensagem."
+} %}
+{% set nivel = r.nivel.value %}
+{% block titulo %}{{ nivel }}: resultado da verificação{% endblock %}
+{% block conteudo %}
+<section class="placa placa-{{ r.nivel.name | lower }}" data-nivel="{{ nivel }}" aria-labelledby="nivel">
+  <p class="placa-icone" aria-hidden="true">{{ icones[nivel] }}</p>
+  <h1 id="nivel" class="placa-nivel">{{ nivel }}</h1>
+  <p class="placa-frase">{{ frases[nivel] }}</p>
+</section>
+
+{% if r.pix %}
+<section class="bloco" aria-labelledby="titulo-pix">
+  <h2 id="titulo-pix">Sobre o Pix</h2>
+  {% for p in r.pix %}
+  <p class="pix">O código diz: R$ {{ p.valor or "valor livre" }} para {{ p.nome or "nome não informado" }}, de {{ p.cidade or "cidade não informada" }}.</p>
+  {% endfor %}
+  <p>Confira se o nome é o mesmo que aparece no app do seu banco antes de confirmar.</p>
+</section>
+{% endif %}
+
+{% if r.sinais %}
+<section class="bloco" aria-labelledby="titulo-porque">
+  <h2 id="titulo-porque">Por que</h2>
+  <ul class="sinais">
+    {% for s in r.sinais %}
+    <li class="sinal sinal-{{ s.gravidade.value }}">
+      <h3>{{ s.titulo }}</h3>
+      <p>{{ s.explicacao }}</p>
+      {% if s.evidencia and s.categoria != "texto" %}<p class="evidencia">Trecho: <span>{{ s.evidencia }}</span></p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="bloco" aria-labelledby="titulo-fazer">
+  <h2 id="titulo-fazer">O que fazer agora</h2>
+  <ol class="passos">
+    {% for p in r.passos %}<li>{{ p }}</li>{% endfor %}
+  </ol>
+</section>
+
+<div class="acoes acoes-resultado">
+  <button type="button" id="ouvir" class="botao botao-secundario">🔊 Ouvir</button>
+  <button type="button" id="pedir-ajuda" class="botao botao-secundario">💬 Pedir ajuda</button>
+  <a class="botao botao-principal" href="/">Verificar outra mensagem</a>
+</div>
+{% endblock %}
