@@ -12,6 +12,7 @@
   dominios: [bb.com.br]
 - nome: Caixa
   palavras: [caixa]
+  palavra_inteira: true
   dominios: [caixa.gov.br]
 - nome: Santander
   palavras: [santander]
@@ -39,6 +40,7 @@
   dominios: [gov.br]
 - nome: Receita Federal
   palavras: [receita]
+  palavra_inteira: true
   dominios: [gov.br]
 - nome: Detran
   palavras: [detran]

@@ -28,3 +28,24 @@ def test_pix_quebrado_pelo_whatsapp():
 
 def test_pix_nao_vira_url():
     assert extrair(PIX).urls == []
+
+
+# --- Correções da revisão final ---
+from conftest import montar_pix  # noqa: E402
+
+
+def test_pix_com_6304_dentro_da_chave_nao_e_cortado():
+    pix = montar_pix(chave="+5511963041234", nome="JOAO")
+    assert extrair(f"Pague: {pix}").pix == [pix]
+
+
+def test_pix_depois_de_000201_solto_no_texto():
+    assert extrair(f"Pedido 000201 confirmado. Pague: {PIX}").pix == [PIX]
+
+
+def test_pix_quebrado_com_recuo():
+    assert extrair(PIX[:50] + "\n   " + PIX[50:]).pix == [PIX]
+
+
+def test_link_com_acento_sem_esquema():
+    assert extrair("entre em itaú-seguro.com/x agora").urls == ["itaú-seguro.com/x"]

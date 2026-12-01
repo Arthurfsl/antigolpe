@@ -1,6 +1,7 @@
 # Regras de texto por tipologia de golpe (base: Cartilha de Tipologia de Fraudes e Golpes do
 # Ministério da Justiça). Os termos são escritos já normalizados: minúsculas e sem acentos.
-# A regra dispara quando CADA grupo de "todos" tem pelo menos um termo presente (palavra inteira).
+# A regra dispara quando CADA grupo de "todos" tem pelo menos um termo presente (palavra inteira)
+# e NENHUM termo de "exceto" aparece (ex.: o SMS do banco que diz "não informe este código").
 
 - id: texto.falso_parente
   gravidade: alta
@@ -31,6 +32,7 @@
   todos:
     - [taxa, tarifa, imposto]
     - [encomenda, correios, entrega, pacote, alfandega, objeto]
+  exceto: [sem taxa, gratis, isento, isenta, frete gratis]
 
 - id: texto.pede_codigo
   gravidade: alta
@@ -41,6 +43,8 @@
   todos:
     - [codigo, senha, token]
     - [envie, me passa, informe, digite, confirme, manda, me envia]
+  exceto: [nao informe, nao compartilhe, nao passe, nao repasse, nao forneca, nunca informe,
+           nunca compartilhe, nao envie]
 
 - id: texto.falso_advogado
   gravidade: alta

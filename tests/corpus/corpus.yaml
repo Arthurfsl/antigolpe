@@ -256,3 +256,31 @@
   golpe: false
   tipo: legitima
   fonte: mensagem comum do dia a dia (inventada)
+- texto: 'Acesse sua conta: https://itau.com.br@acesso-seguro.net/login'
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (truque do @)
+- texto: Atualize seu token em https://ltau.com.br/token
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (letra trocada)
+- texto: Seu cartão foi bloqueado. Desbloqueie em itaú-seguro.com/cartao
+  golpe: true
+  tipo: link
+  fonte: revisão de segurança (acento no domínio)
+- texto: Seu codigo de acesso e 123456. Nao informe este codigo a ninguem.
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: Entrega grátis, sem taxa de entrega para sua encomenda!
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: 'Olha essa receita de bolo: https://receitas.globo.com/bolo-de-cenoura'
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)
+- texto: Comprei na caixadesapato.com.br, chegou rapidinho
+  golpe: false
+  tipo: legitima
+  fonte: falso alarme apontado na revisão (regressão)

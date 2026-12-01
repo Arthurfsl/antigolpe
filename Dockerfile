@@ -13,6 +13,8 @@ RUN pip install . && useradd --create-home --uid 10001 anti
 USER anti
 EXPOSE 8000
 
-# --proxy-headers: o limite de uso por pessoa usa o IP real de quem acessa, mesmo atrás do
-# proxy do serviço de hospedagem.
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# O limite de uso é por IP. Atrás do proxy da hospedagem, defina FORWARDED_ALLOW_IPS com o IP
+# ou a faixa (CIDR) desse proxy, e só dele: confiar em qualquer um ('*') deixa qualquer pessoa
+# inventar o próprio IP no cabeçalho X-Forwarded-For e driblar o limite.
+ENV FORWARDED_ALLOW_IPS=127.0.0.1
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips=\"$FORWARDED_ALLOW_IPS\""]

@@ -16,7 +16,8 @@ def test_analisar_inclui_pix_decodificado():
 
 
 def test_pix_invalido_nao_entra_na_lista_pix():
-    r = analisar("000201ZZZZ63040000")
+    # código real com uma letra apagada: os tamanhos dos campos deixam de bater
+    r = analisar(PIX_OFICIAL.replace("Fulano de Tal", "Fulano de Ta"))
     assert r.pix == [] and r.nivel == NivelRisco.ALTO
 
 

@@ -50,3 +50,13 @@ def test_falso_emprego():
 def test_sinal_tem_evidencia_e_texto_simples():
     s = analisar_texto("troquei de numero, me faz um pix")[0]
     assert s.evidencia == "pix" and s.titulo and s.explicacao
+
+
+# --- Correções da revisão final ---
+
+def test_sms_de_codigo_do_banco_nao_e_alarme():
+    assert analisar_texto("Seu codigo de acesso e 123456. Nao informe este codigo a ninguem") == []
+
+
+def test_entrega_gratis_nao_e_falsa_taxa():
+    assert analisar_texto("Entrega gratis, sem taxa de entrega para sua encomenda!") == []

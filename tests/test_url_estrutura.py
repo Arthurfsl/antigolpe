@@ -32,3 +32,32 @@ def test_evidencia_desarmada():
 def test_lista_de_marcas_tem_as_principais():
     nomes = {m.nome for m in MARCAS}
     assert {"Itaú", "Nubank", "Correios", "gov.br", "Caixa"} <= nomes and len(MARCAS) >= 20
+
+
+# --- Correções da revisão final ---
+
+@pytest.mark.parametrize("url", ["https://itau.com.br@evil.com/login",
+                                 "https://evil.com\\@itau.com.br/login"])
+def test_truque_do_arroba_e_barra_invertida_sao_alto_risco(url):
+    gravs = {s.gravidade for s in analisar_url(url, MARCAS)}
+    assert "alta" in gravs
+
+
+@pytest.mark.parametrize("url", ["https://[evil.com/x", "https://evil.com＃x.itau.com.br"])
+def test_url_malformada_nao_quebra_e_vira_sinal(url):
+    assert [s.id for s in analisar_url(url, MARCAS)] == ["url.malformado"]
+
+
+@pytest.mark.parametrize("url", ["https://ltau.com.br/login", "https://itaú.com.br"])
+def test_typosquat_curto_e_acento(url):
+    assert {s.id for s in analisar_url(url, MARCAS)} & {"url.parecido_oficial",
+                                                        "url.marca_imitada"}
+
+
+def test_host_com_letras_nao_ascii_vira_sinal():
+    assert "url.punycode" in {s.id for s in analisar_url("https://itaú.com.br", MARCAS)}
+
+
+@pytest.mark.parametrize("url", ["https://receitas.globo.com/bolo", "caixadesapato.com.br"])
+def test_palavra_comum_nao_imita_marca(url):
+    assert analisar_url(url, MARCAS) == []

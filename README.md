@@ -24,7 +24,7 @@
 | **Link** | Imitação de 21 marcas brasileiras (bancos, gov.br, Correios, lojas), endereço quase igual ao oficial, letras disfarçadas (punycode), IP no lugar do nome, encurtador, final de endereço suspeito, falta de https, site criado há menos de 30 dias, listas de sites perigosos do Google |
 | **Pix Copia e Cola** | Lê o código no padrão do Banco Central, confere se foi adulterado (CRC16) e cruza com a mensagem: empresa pedindo Pix para **CPF de pessoa física**? Nome do recebedor diferente da empresa citada? |
 
-E responde com **🛑 Alto risco**, **⚠️ Atenção** ou **✅ Nenhum sinal encontrado**, cada motivo explicado e no máximo 3 passos do que fazer. Nunca diz "seguro".
+E responde com **🛑 Alto risco**, **⚠️ Atenção** ou **🔎 Nenhum sinal encontrado**, cada motivo explicado e no máximo 3 passos do que fazer. Nunca diz "seguro".
 
 ### Pensado para pessoas idosas
 
@@ -60,6 +60,7 @@ Idosos estão entre os mais atingidos, então a interface foi feita para eles:
 
 ## Decisões de segurança
 
+- **Links disfarçados:** o endereço é lido do jeito que o navegador lê, então truques como `https://banco.com.br@golpe.com` são pegos. Entrada malformada nunca derruba o servidor.
 - **Sem SSRF:** o servidor **nunca** acessa os links colados. Só conversa com três serviços fixos, e um teste garante isso.
 - **Sem XSS:** escape automático, CSP sem script inline, links exibidos "desarmados" (`hxxps://exemplo[.]com`).
 - **Privacidade (LGPD):** nenhuma mensagem é salva nem registrada em log. Nem a chave da API nem o domínio colado aparecem no log (teste cobre isso).
@@ -69,13 +70,13 @@ Idosos estão entre os mais atingidos, então a interface foi feita para eles:
 
 ## Métricas
 
-Medidas num corpus de **42 golpes** (9 tipologias) e **22 mensagens legítimas**, com a análise rodando offline (só as regras locais):
+Medidas num corpus de **45 golpes** (9 tipologias) e **26 mensagens legítimas**, com a análise rodando offline (só as regras locais):
 
 | Métrica | Resultado | Meta |
 |---|---|---|
-| Golpes detectados (Atenção ou Alto risco) | **100%** (42/42) | ≥ 85% |
-| Legítimas marcadas como Alto risco | **0%** (0/22) | ≤ 10% |
-| Legítimas com algum aviso | 5% (1/22) | — |
+| Golpes detectados (Atenção ou Alto risco) | **100%** (45/45) | ≥ 85% |
+| Legítimas marcadas como Alto risco | **0%** (0/26) | ≤ 10% |
+| Legítimas com algum aviso | 4% (1/26) | — |
 
 ⚠️ **Leia com cuidado:** o corpus foi escrito a partir de padrões públicos pela mesma pessoa que escreveu as regras, então esses números são **otimistas**. Golpes novos ou reescritos podem passar. Quer ajudar? Abra uma issue com um exemplo real de golpe (sem dados pessoais).
 

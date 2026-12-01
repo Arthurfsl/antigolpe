@@ -5,6 +5,7 @@ Só conversa com endereços fixos: Google Safe Browsing e RDAP (Registro.br / rd
 
 from __future__ import annotations
 
+from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import UTC, datetime
 from typing import Protocol
 from urllib.parse import urlsplit
@@ -21,6 +22,8 @@ _AVISO_GOOGLE = (
     "(developers.google.com/safe-browsing/v4/advisory). Nenhuma lista é perfeita."
 )
 DIAS_DOMINIO_NOVO = 30
+# Tempo máximo, somando todas as consultas, antes de responder sem esses sinais.
+PRAZO_TOTAL_SEGUNDOS = 4.0
 
 
 class Consultas(Protocol):
@@ -98,9 +101,33 @@ class ConsultasHttp:
         return None
 
 
-def analisar_reputacao(urls: list[str], consultas: Consultas) -> list[Sinal]:
+def _dominio(url: str) -> str:
+    try:
+        host = urlsplit(_com_esquema(url).replace("\\", "/")).hostname or ""
+    except ValueError:
+        return ""
+    return _TLD(host).top_domain_under_public_suffix if host.isascii() else ""
+
+
+def analisar_reputacao(urls: list[str], consultas: Consultas,
+                       prazo: float = PRAZO_TOTAL_SEGUNDOS) -> list[Sinal]:
+    """Consulta tudo em paralelo; o que não responder dentro do prazo é ignorado."""
+    dominios = list(dict.fromkeys(d for d in map(_dominio, urls) if d))
+    executor = ThreadPoolExecutor(max_workers=1 + len(dominios))
+    try:
+        f_perigosas = executor.submit(consultas.urls_perigosas, urls)
+        f_idades = {d: executor.submit(consultas.idade_dominio_dias, d) for d in dominios}
+        wait([f_perigosas, *f_idades.values()], timeout=prazo)
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
+
+    def resultado(futuro, padrao):
+        if futuro.done() and not futuro.cancelled() and futuro.exception() is None:
+            return futuro.result()
+        return padrao
+
     sinais: list[Sinal] = []
-    perigosas = consultas.urls_perigosas(urls)
+    perigosas = resultado(f_perigosas, set())
     for url in urls:
         if url in perigosas:
             sinais.append(Sinal(
@@ -111,14 +138,8 @@ def analisar_reputacao(urls: list[str], consultas: Consultas) -> list[Sinal]:
                 desarmar_url(url),
             ))
 
-    vistos: set[str] = set()
-    for url in urls:
-        host = urlsplit(_com_esquema(url)).hostname or ""
-        dominio = _TLD(host).top_domain_under_public_suffix
-        if not dominio or dominio in vistos:
-            continue
-        vistos.add(dominio)
-        dias = consultas.idade_dominio_dias(dominio)
+    for dominio, futuro in f_idades.items():
+        dias = resultado(futuro, None)
         if dias is not None and dias < DIAS_DOMINIO_NOVO:
             sinais.append(Sinal(
                 "rep.dominio_novo", "reputacao", Gravidade.MEDIA,

@@ -38,7 +38,7 @@ def test_resultado_tem_icone_texto_e_botoes(client):
         assert t in html
 
 
-@pytest.mark.parametrize("conteudo,icone", [("oi, tudo bem?", "✅"),
+@pytest.mark.parametrize("conteudo,icone", [("oi, tudo bem?", "🔎"),
                                             ("Parabéns, você ganhou um prêmio!", "⚠️")])
 def test_icone_por_nivel(client, conteudo, icone):
     assert icone in client.post("/analisar", data={"conteudo": conteudo}).text
@@ -65,3 +65,8 @@ def test_css_tamanhos_minimos():
 def test_nao_mostra_termo_normalizado_sem_acento(client):
     html = client.post("/analisar", data={"conteudo": "Parabéns, você ganhou um prêmio!"}).text
     assert "voce ganhou" not in html
+
+
+def test_nenhum_sinal_nao_usa_icone_de_aprovado(client):
+    html = client.post("/analisar", data={"conteudo": "oi, tudo bem?"}).text
+    assert "✅" not in html and "🔎" in html

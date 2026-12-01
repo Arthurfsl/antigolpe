@@ -88,3 +88,20 @@ def test_nunca_acessa_url_do_usuario(respx_mock):
 
 def test_consultas_vazias():
     assert analisar_reputacao(["https://a.com"], ConsultasVazias()) == []
+
+
+def test_prazo_total_das_consultas():
+    import time
+
+    class Lenta(FakeConsultas):
+        def idade_dominio_dias(self, dominio):
+            time.sleep(2)
+            return 1
+
+    inicio = time.perf_counter()
+    sinais = analisar_reputacao([f"https://s{i}.com" for i in range(5)], Lenta(), prazo=0.5)
+    assert time.perf_counter() - inicio < 1.5 and sinais == []
+
+
+def test_url_malformada_nao_quebra_reputacao():
+    assert analisar_reputacao(["https://[evil.com/x"], ConsultasVazias()) == []

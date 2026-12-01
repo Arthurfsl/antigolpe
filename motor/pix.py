@@ -123,7 +123,10 @@ def analisar_pix(codigo: str, texto: str, nomes_marcas: list[str]) -> list[Sinal
         ))
 
     if br.url_cobranca:
-        host = urlsplit("https://" + br.url_cobranca.split("://")[-1]).hostname or ""
+        try:
+            host = urlsplit("https://" + br.url_cobranca.split("://")[-1]).hostname or ""
+        except ValueError:
+            host = br.url_cobranca[:60]
         sinais.append(Sinal(
             "pix.qr_dinamico", "pix", Gravidade.BAIXA,
             "Pix de cobrança gerado por sistema",

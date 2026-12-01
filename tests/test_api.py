@@ -85,3 +85,21 @@ def test_api_externa_quebrada_nao_da_500():
     c = TestClient(create_app(ConsultasQueExplodem()))
     r = c.post("/api/analisar", json={"conteudo": "veja itau-x.com"})
     assert r.status_code == 200 and r.json()["nivel"] == "Alto risco"
+
+
+@pytest.mark.parametrize("extra", ["https://[evil.com/x", "https://evil.com＃x.itau.com.br"])
+def test_entrada_malformada_nunca_da_500(client, extra):
+    r = client.post("/api/analisar", json={"conteudo": "troquei de numero, pix " + extra})
+    assert r.status_code == 200 and r.json()["nivel"] == "Alto risco"
+
+
+def test_pix_com_url_malformada_nunca_da_500(client):
+    from conftest import montar_pix
+    r = client.post("/api/analisar", json={"conteudo": montar_pix(url="[ab")})
+    assert r.status_code == 200
+
+
+def test_dockerfile_nao_confia_em_qualquer_proxy():
+    from pathlib import Path
+    texto = (Path(__file__).resolve().parent.parent / "Dockerfile").read_text()
+    assert "forwarded-allow-ips='*'" not in texto and "FORWARDED_ALLOW_IPS" in texto
