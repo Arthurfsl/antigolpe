@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from motor.extrator import extrair
 from motor.pix import analisar_pix, decodificar_brcode
 from motor.pontuacao import classificar
@@ -33,5 +35,8 @@ def analisar(texto: str, consultas: Consultas | None = None) -> Resultado:
         if br.crc_valido:  # dados de um código adulterado não merecem ser exibidos
             pix.append(br)
 
-    sinais += analisar_reputacao(extraido.urls, consultas)
+    try:
+        sinais += analisar_reputacao(extraido.urls, consultas)
+    except Exception:  # noqa: BLE001 — serviço externo fora do ar não pode derrubar a análise
+        logging.getLogger("anti_golpe").warning("consulta de reputacao falhou; sinais omitidos")
     return classificar(sinais, pix)

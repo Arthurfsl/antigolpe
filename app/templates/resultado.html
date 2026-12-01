@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>{{ r.nivel.value }}</h1>
+<ul>{% for s in r.sinais %}<li>{{ s.titulo }}</li>{% endfor %}</ul>
+<ol>{% for p in r.passos %}<li>{{ p }}</li>{% endfor %}</ol>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Recebeu uma mensagem estranha?</h1>
+{% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
+<form method="post" action="/analisar">
+  <label for="conteudo">Cole a mensagem, o link ou o código Pix aqui</label>
+  <textarea id="conteudo" name="conteudo" maxlength="5000">{{ conteudo or "" }}</textarea>
+  <button type="submit">Verificar</button>
+</form>
+{% endblock %}

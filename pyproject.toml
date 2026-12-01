@@ -48,3 +48,4 @@ select = ["E", "F", "I", "B", "UP"]
 testpaths = ["tests"]
 markers = ["acessibilidade: testes de acessibilidade com navegador (playwright + axe)"]
 addopts = "-m 'not acessibilidade'"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
