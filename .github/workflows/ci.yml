@@ -22,3 +22,15 @@ jobs:
         run: bandit -r motor app -q
       - name: Testes
         run: pytest -q
+
+  acessibilidade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: playwright install --with-deps chromium
+      - name: Verificação automática de acessibilidade (axe)
+        run: pytest -m acessibilidade -q

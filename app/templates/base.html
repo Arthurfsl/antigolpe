@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anti-Golpe</title>
+  <meta name="description" content="Cole uma mensagem, link ou Pix suspeito e veja se parece golpe.">
+  <title>{% block titulo %}Anti-Golpe: isso é golpe?{% endblock %}</title>
+  <link rel="preload" href="/static/fontes/atkinson-hyperlegible-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <main>{% block conteudo %}{% endblock %}</main>
+  <header class="topo">
+    <a class="marca" href="/">Anti-Golpe</a>
+  </header>
+  <main id="principal">
+    {% block conteudo %}{% endblock %}
+  </main>
+  <footer class="rodape">
+    <p>Esta ferramenta ajuda, mas não garante. Na dúvida, fale com o seu banco pelos canais oficiais.</p>
+  </footer>
 </body>
 </html>
