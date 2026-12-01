@@ -1,0 +1,81 @@
+# Regras de texto por tipologia de golpe (base: Cartilha de Tipologia de Fraudes e Golpes do
+# Ministério da Justiça). Os termos são escritos já normalizados: minúsculas e sem acentos.
+# A regra dispara quando CADA grupo de "todos" tem pelo menos um termo presente (palavra inteira).
+
+- id: texto.falso_parente
+  gravidade: alta
+  titulo: Pode ser o golpe do falso parente
+  explicacao: >-
+    Golpistas fingem ser um familiar ou amigo com número novo e pedem dinheiro.
+    Ligue para o número antigo da pessoa antes de fazer qualquer coisa.
+  todos:
+    - [troquei de numero, numero novo, meu novo numero, esse e meu numero, mudei de numero]
+    - [pix, transferencia, emprestado, pagar, dinheiro, conta, boleto]
+
+- id: texto.falsa_central
+  gravidade: alta
+  titulo: Pode ser o golpe da falsa central do banco
+  explicacao: >-
+    Golpistas fingem ser do banco e falam de uma compra ou invasão que não aconteceu.
+    Desligue e ligue você mesmo para o número que está atrás do seu cartão.
+  todos:
+    - [central, seguranca, gerente, atendimento]
+    - [compra suspeita, conta invadida, conta bloqueada, transacao nao reconhecida, cancelar]
+
+- id: texto.falsa_taxa
+  gravidade: alta
+  titulo: Pode ser o golpe da falsa taxa de entrega
+  explicacao: >-
+    Os Correios e as lojas não cobram taxa por mensagem com link ou Pix.
+    Confira sua encomenda só pelo site ou aplicativo oficial.
+  todos:
+    - [taxa, tarifa, imposto]
+    - [encomenda, correios, entrega, pacote, alfandega, objeto]
+
+- id: texto.pede_codigo
+  gravidade: alta
+  titulo: Estão pedindo um código ou senha
+  explicacao: >-
+    Nunca passe códigos que chegam por SMS ou WhatsApp, nem senhas. Com eles, golpistas
+    tomam sua conta. Nenhuma empresa séria pede isso.
+  todos:
+    - [codigo, senha, token]
+    - [envie, me passa, informe, digite, confirme, manda, me envia]
+
+- id: texto.falso_advogado
+  gravidade: alta
+  titulo: Pode ser o golpe do falso advogado
+  explicacao: >-
+    Golpistas fingem ser advogados e pedem pagamento para liberar um dinheiro de processo.
+    Confirme direto com o seu advogado, por um telefone que você já conhece.
+  todos:
+    - [advogado, processo, indenizacao, precatorio]
+    - [taxa, custas, liberar, honorarios, deposito]
+
+- id: texto.dinheiro_facil
+  gravidade: media
+  titulo: Promessa de dinheiro fácil
+  explicacao: >-
+    Prêmios, valores a receber e benefícios que chegam do nada são a isca mais comum de golpe.
+    Confira só nos sites oficiais, digitando o endereço você mesmo.
+  todos:
+    - [voce ganhou, premio, valor a receber, dinheiro esquecido, beneficio liberado,
+       restituicao, bonus, sorteado]
+
+- id: texto.falso_emprego
+  gravidade: media
+  titulo: Pode ser um falso emprego
+  explicacao: >-
+    Ofertas de dinheiro fácil por tarefas simples, como curtir vídeos, costumam terminar
+    com um pedido de pagamento. Desconfie.
+  todos:
+    - [renda extra, trabalho em casa, tarefa, tarefas, vaga]
+    - [por dia, por hora, curtir, avaliar, comissao]
+
+- id: texto.urgencia
+  gravidade: baixa
+  titulo: A mensagem tenta te apressar
+  explicacao: >-
+    Golpistas criam pressa para você não ter tempo de pensar. Respire e confira com calma.
+  todos:
+    - [urgente, imediatamente, ultima chance, hoje mesmo, expira, sera bloqueada, prazo final]
