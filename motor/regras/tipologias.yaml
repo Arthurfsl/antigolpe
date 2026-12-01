@@ -10,7 +10,7 @@
     Ligue para o número antigo da pessoa antes de fazer qualquer coisa.
   todos:
     - [troquei de numero, numero novo, meu novo numero, esse e meu numero, mudei de numero]
-    - [pix, transferencia, emprestado, pagar, dinheiro, conta, boleto]
+    - [pix, transferencia, emprestado, emprestar, empresta, reais, pagar, dinheiro, conta, boleto]
 
 - id: texto.falsa_central
   gravidade: alta
